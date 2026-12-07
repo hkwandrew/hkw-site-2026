@@ -22,8 +22,7 @@ export const Page = styled.section`
   @media ${MEDIA_QUERIES.mobilePortrait} {
     top: 0;
     width: 100%;
-    height: auto;
-    min-height: 100dvh;
+    height: 100dvh;
   }
 `
 
@@ -36,8 +35,7 @@ export const Stage = styled.section`
   @media ${MEDIA_QUERIES.mobilePortrait} {
     display: block;
     position: relative;
-    min-height: 100dvh;
-    padding: 42px 20px 28px;
+    padding: 66px 20px max(24px, env(safe-area-inset-bottom));
   }
 `
 
@@ -51,9 +49,7 @@ export const Panel = styled.div`
 
   @media ${MEDIA_QUERIES.mobilePortrait} {
     z-index: 1;
-    top: 24px;
     width: 100%;
-    min-height: calc(100dvh - 148px);
   }
 `
 
@@ -116,10 +112,16 @@ export const ContactForm = styled.form`
 
   @media ${MEDIA_QUERIES.mobilePortrait} {
     --hkw-field-density: compact;
+    --contact-extra-height: max(0dvh, calc(100dvh - 664px));
 
-    gap: 0;
-    width: 300px;
+    gap: min(16px, calc(var(--contact-extra-height) / 14));
+    width: 100%;
+    max-width: 300px;
     margin-top: 18px;
+
+    textarea {
+      min-height: min(220px, calc(80px + var(--contact-extra-height) / 2));
+    }
   }
 `
 

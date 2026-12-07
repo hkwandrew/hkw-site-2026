@@ -1,9 +1,9 @@
 import gsap from 'gsap'
 import MorphSVGPlugin from 'gsap/MorphSVGPlugin'
+import { getViewportComposition } from '@/app/layout/viewportComposition'
 import {
   SCENE_LAYER_SELECTORS,
   getLayerElements,
-  getSceneViewportKey,
   readCurrentLayerState,
   resolveLayerStateForViewport,
   resolveTranslateStateForElement,
@@ -101,7 +101,7 @@ export const animateSharedSceneTransition = ({
   if (!rootElement || !targetState) return null
 
   const durationSeconds = durationMs / 1000
-  const viewportKey = getSceneViewportKey()
+  const viewport = getViewportComposition()
   const timeline = gsap.timeline({
     defaults: {
       duration: durationSeconds,
@@ -114,7 +114,7 @@ export const animateSharedSceneTransition = ({
     const layerElements = getLayerElements(rootElement, selectors)
     const nextLayerState = resolveLayerStateForViewport(
       targetState[layerKey],
-      viewportKey,
+      viewport,
     )
     const currentLayerState = readCurrentLayerState(
       layerElements,

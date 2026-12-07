@@ -1,7 +1,4 @@
-import {
-  getSceneViewportKeyForLayout,
-  getViewportComposition,
-} from '@/app/layout/viewportComposition'
+import { getViewportComposition } from '@/app/layout/viewportComposition'
 
 const SCENE_VIEWPORT_FALLBACKS = Object.freeze({
   base: ['base'],
@@ -54,24 +51,21 @@ const PERCENT_PATTERN = /^([-+]?\d*\.?\d+(?:e[-+]?\d+)?)%$/i
 export const toTranslate = ({ x, y }) => `translate(${x},${y})`
 export const toScale = ({ scaleX, scaleY }) => `scale(${scaleX},${scaleY})`
 
-export const getSceneViewportKey = () => {
-  const { layout } = getViewportComposition()
-
-  return getSceneViewportKeyForLayout(layout)
-}
-
 const mergeViewportState = (baseState, viewportState) => ({
   ...baseState,
   ...(viewportState ?? {}),
 })
 
-export const resolveLayerStateForViewport = (layerState, viewportKey) => {
-  const viewportKeys = SCENE_VIEWPORT_FALLBACKS[viewportKey] ?? [viewportKey]
-  const viewportState = viewportKeys.reduce(
+export const resolveLayerStateForViewport = (layerState, viewport) => {
+  const { sceneViewportKey } = viewport
+  const viewportKeys = SCENE_VIEWPORT_FALLBACKS[sceneViewportKey] ?? [sceneViewportKey]
+  const viewportOverride = viewportKeys.reduce(
     (resolvedState, nextViewportKey) =>
       resolvedState ?? layerState?.viewports?.[nextViewportKey],
     null,
   )
+  const viewportState =
+    typeof viewportOverride === 'function' ? viewportOverride(viewport) : viewportOverride
 
   if (!viewportState) return layerState
 
@@ -212,12 +206,12 @@ export const readCurrentLayerState = (layerElements, fallbackState) => ({
 export const applySharedSceneState = (rootElement, sceneState) => {
   if (!rootElement || !sceneState) return
 
-  const viewportKey = getSceneViewportKey()
+  const viewport = getViewportComposition()
 
   Object.entries(SCENE_LAYER_SELECTORS).forEach(([layerKey, selectors]) => {
     setLayerState(
       getLayerElements(rootElement, selectors),
-      resolveLayerStateForViewport(sceneState[layerKey], viewportKey),
+      resolveLayerStateForViewport(sceneState[layerKey], viewport),
     )
   })
 }

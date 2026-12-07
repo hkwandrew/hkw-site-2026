@@ -79,7 +79,7 @@ const useLandscapeTransitionController = (pathname) => {
   const routePath = getRoutePathForPath(pathname)
   const mainRef = useRef(null)
   const hasMountedRef = useRef(false)
-  const sceneViewportKeyRef = useRef(viewportComposition.sceneViewportKey)
+  const sceneViewportRef = useRef(viewportComposition)
   const activeSceneTimelineRef = useRef(null)
   const activeTargetPathRef = useRef(null)
   const currentScenePathRef = useRef(routePath)
@@ -404,17 +404,23 @@ const useLandscapeTransitionController = (pathname) => {
   }, [routePath, transitionSceneToPath])
 
   useLayoutEffect(() => {
-    if (sceneViewportKeyRef.current === viewportComposition.sceneViewportKey) {
-      return
-    }
-
-    sceneViewportKeyRef.current = viewportComposition.sceneViewportKey
-
-    const mainElement = mainRef.current
+    const previousViewport = sceneViewportRef.current
+    const layoutChanged =
+      previousViewport.sceneViewportKey !== viewportComposition.sceneViewportKey
     const targetPath =
       activeTargetPathRef.current ?? currentScenePathRef.current ?? routePath
-    const sceneState = resolveSceneStateForPath(targetPath)
+    const contactAspectChanged =
+      targetPath === '/contact' &&
+      isMobilePortraitLayout(viewportComposition.layout) &&
+      previousViewport.ratio !== viewportComposition.ratio
 
+    if (!layoutChanged && activeTargetPathRef.current) return
+
+    sceneViewportRef.current = viewportComposition
+    if (!layoutChanged && !contactAspectChanged) return
+
+    const mainElement = mainRef.current
+    const sceneState = resolveSceneStateForPath(targetPath)
     if (!mainElement || !sceneState) return
 
     activeSceneTimelineRef.current?.kill()
@@ -424,7 +430,7 @@ const useLandscapeTransitionController = (pathname) => {
     if (activeTargetPathRef.current) {
       finishSceneTransition(targetPath)
     }
-  }, [finishSceneTransition, routePath, viewportComposition.sceneViewportKey])
+  }, [activeTransitionPath, finishSceneTransition, routePath, viewportComposition])
 
   useLayoutEffect(() => clearRouteContentRevealTimer, [clearRouteContentRevealTimer])
 

@@ -2,6 +2,31 @@ import {
   CONTACT_BLUE_MOUNTAIN_PATH,
   ROOTS_BLUE_MOUNTAIN_BASE_DEPTH,
 } from '@/app/landscape/blueMountainPaths'
+import {
+  DESKTOP_VIEWPORT_HEIGHT,
+  DESKTOP_VIEWPORT_WIDTH,
+} from '@/styles/viewportUnits'
+
+const SUN_RADIUS = 58
+const PHONE_SUN_TOP = 95
+const PHONE_SUN_MIN_RADIUS = 23 * SUN_RADIUS
+
+const fitPhoneContactSun = ({ ratio }) => {
+  const halfWidth = DESKTOP_VIEWPORT_WIDTH / 2
+  const depth = DESKTOP_VIEWPORT_WIDTH / ratio - PHONE_SUN_TOP + 4
+  // Keep the top arc in place and fit the circle through both bottom corners.
+  const radius = Math.max(
+    PHONE_SUN_MIN_RADIUS,
+    (depth ** 2 + halfWidth ** 2) / (2 * depth),
+  )
+  const scale = radius / SUN_RADIUS
+  const centerY = ((PHONE_SUN_TOP + radius) / DESKTOP_VIEWPORT_HEIGHT) * 100
+
+  return {
+    container: { x: '50%', y: `${centerY}%` },
+    wrapper: { scaleX: scale, scaleY: scale },
+  }
+}
 
 export const CONTACT_SCENE_STATE = {
   blueMountain: {
@@ -25,10 +50,7 @@ export const CONTACT_SCENE_STATE = {
     container: { x: 1893.827022, y: 512 },
     wrapper: { scaleX: 8.4483, scaleY: 8.4483 },
     viewports: {
-      phonePortrait: {
-        container: { x: 1899, y: 1437 },
-        wrapper: { scaleX: 23, scaleY: 23 },
-      },
+      phonePortrait: fitPhoneContactSun,
     },
   },
   dkBlueMountain: {
