@@ -1,12 +1,10 @@
 import { memo } from 'react'
+import { BLUE_MOUNTAIN_PATH } from '@/app/landscape/blueMountainPaths'
 import { getHomeHoverRegionPosition } from '@/routes/home/homeHoverConfig'
 import { HOME_HOVER_REGION } from '@/routes/home/homeHoverRegions'
 import theme from '@/styles/theme'
 import BlueMountainHoverArt from './BlueMountainHoverArt'
 import MountainBase from './MountainBase'
-
-const BLUE_MOUNTAIN_PATH =
-  'M881.5 932.659C1065 579.41 1535.9 377.81 1706.18 314.81C1828.93 269.39 1876.07 265.61 1959.98 299.6C2155 375.41 3353.5 508.91 3975 932.659H881.5Z'
 
 const HOVER_POSITION = getHomeHoverRegionPosition(HOME_HOVER_REGION.blueMountain)
 

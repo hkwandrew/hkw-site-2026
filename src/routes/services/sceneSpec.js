@@ -1,13 +1,16 @@
+import {
+  BLUE_MOUNTAIN_PATH,
+  TALL_BLUE_MOUNTAIN_PATH,
+} from '@/app/landscape/blueMountainPaths'
+
 export const SERVICES_SCENE_STATE = {
   blueMountain: {
     container: { x: -170, y: -198 },
     wrapper: { scaleX: 1.1, scaleY: 1.1 },
-    pathD:
-      'M886 1114.66C1146 821.5 1558 460 1818.25 337.25C1997.71 238.45 2066.63 230.22 2189.3 304.16C2378 454.5 3410 465 3979.5 1114.66H886Z',
+    pathD: TALL_BLUE_MOUNTAIN_PATH,
     viewports: {
       phonePortrait: {
-        pathD:
-          'M881.5 932.659C1065 579.41 1535.9 377.81 1706.18 314.81C1828.93 269.39 1876.07 265.61 1959.98 299.6C2155 375.41 3353.5 508.91 3975 932.659H881.5Z',
+        pathD: BLUE_MOUNTAIN_PATH,
         container: { x: 580, y: -238 },
       },
     },

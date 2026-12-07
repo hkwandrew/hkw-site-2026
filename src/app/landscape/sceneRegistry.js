@@ -20,7 +20,12 @@ const REQUIRED_LAYER_KEYS = [
   'dirtLayer',
 ]
 
-const PATH_LAYER_KEYS = ['blueMountain', 'goldMountain']
+const PATH_MORPH_DEFAULTS = {
+  blueMountain: { map: 'size', shapeIndex: 0 },
+  goldMountain: { map: 'size' },
+}
+
+const PATH_LAYER_KEYS = Object.keys(PATH_MORPH_DEFAULTS)
 
 const getSceneSpecForPath = (pathname) =>
   getRouteDefinitionForPath(pathname)?.sceneSpec ?? null
@@ -36,7 +41,7 @@ const getPathMorphConfig = (fromPath, toPath) => {
       PATH_LAYER_KEYS.map((layerKey) => [
         layerKey,
         {
-          map: 'size',
+          ...PATH_MORPH_DEFAULTS[layerKey],
           ...(transitionOverrides[layerKey] ?? {}),
         },
       ]),

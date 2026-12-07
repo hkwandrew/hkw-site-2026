@@ -1,9 +1,13 @@
+import {
+  BLUE_MOUNTAIN_PATH,
+  ROOTS_BLUE_MOUNTAIN_BASE_DEPTH,
+} from '@/app/landscape/blueMountainPaths'
+
 export const ROOTS_SCENE_STATE = {
   blueMountain: {
     container: { x: 18, y: '-100%' },
     wrapper: { scaleX: 1.22, scaleY: 1.18 },
-    pathD:
-      'M881.5 932.659C1065 579.41 1535.9 377.81 1706.18 314.81C1828.93 269.39 1876.07 265.61 1959.98 299.6C2155 375.41 3353.5 508.91 3975 932.659H881.5Z',
+    pathD: BLUE_MOUNTAIN_PATH,
   },
   goldMountain: {
     container: { x: 2009.636203, y: 48 },
@@ -39,5 +43,9 @@ export const ROOTS_SCENE_STATE = {
 
 export const rootsSceneSpec = {
   state: ROOTS_SCENE_STATE,
-  transitionsTo: {},
+  transitionsTo: {
+    'contact-page': {
+      blueMountain: { extendStartBaseTo: ROOTS_BLUE_MOUNTAIN_BASE_DEPTH },
+    },
+  },
 }

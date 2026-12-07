@@ -36,6 +36,29 @@ const addTransformTween = ({
   )
 }
 
+const extendPathBase = (pathD, depth) => {
+  if (depth == null) return pathD
+
+  const rawPath = MorphSVGPlugin.stringToRawPath(pathD)
+  const [outline] = rawPath
+  // The last cubic closes the ridge from its right endpoint to its left.
+  const closingCurveIndex = outline.length - 6
+  const leftX = outline[0]
+  const rightX = outline[closingCurveIndex - 2]
+  const overscan = (rightX - leftX) / 2
+
+  outline.splice(
+    closingCurveIndex,
+    4,
+    rightX + overscan,
+    depth,
+    leftX - overscan,
+    depth,
+  )
+
+  return MorphSVGPlugin.rawPathToString(rawPath)
+}
+
 const addPathTween = ({
   currentPathD,
   layerElements,
@@ -45,12 +68,23 @@ const addPathTween = ({
 }) => {
   if (!layerElements.path || !nextPathD || currentPathD === nextPathD) return
 
+  const { extendStartBaseTo, extendEndBaseTo, ...morphOptions } =
+    pathMorphConfig ?? {}
+
+  if (extendStartBaseTo != null || extendEndBaseTo != null) {
+    // The tween uses the deeper base and settles on the route's original path.
+    morphOptions.precompile = [
+      extendPathBase(currentPathD, extendStartBaseTo),
+      extendPathBase(nextPathD, extendEndBaseTo),
+    ]
+  }
+
   timeline.to(
     layerElements.path,
     {
       morphSVG: {
         shape: nextPathD,
-        ...(pathMorphConfig ?? {}),
+        ...morphOptions,
       },
     },
     0,

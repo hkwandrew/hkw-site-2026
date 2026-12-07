@@ -1,17 +1,13 @@
-const BLUE_MOUNTAIN_SMOOTH_MORPH = {
-  smooth: {
-    points: 80,
-    redraw: false,
-    persist: false,
-  },
-}
+import {
+  CONTACT_BLUE_MOUNTAIN_PATH,
+  ROOTS_BLUE_MOUNTAIN_BASE_DEPTH,
+} from '@/app/landscape/blueMountainPaths'
 
 export const CONTACT_SCENE_STATE = {
   blueMountain: {
     container: { x: 1144.21, y: 0 },
     wrapper: { scaleX: 1.05, scaleY: 1 },
-    pathD:
-      'M1404 926.001C1200.5 793.5 1154.5 926.001 1066.5 926.001C996.5 926 814.5 739.501 539.5 825C241.501 722 -1235.5 1152 1051 1280.5C2186 629.001 1530.5 1028 1404 926.001Z',
+    pathD: CONTACT_BLUE_MOUNTAIN_PATH,
     viewports: {
       phonePortrait: {
         container: { x: 1144.21, y: '90%' },
@@ -60,14 +56,8 @@ export const CONTACT_SCENE_STATE = {
 export const contactSceneSpec = {
   state: CONTACT_SCENE_STATE,
   transitionsTo: {
-    'about-page': {
-      blueMountain: BLUE_MOUNTAIN_SMOOTH_MORPH,
-    },
-    'home-page': {
-      blueMountain: BLUE_MOUNTAIN_SMOOTH_MORPH,
-    },
-    'work-page': {
-      blueMountain: BLUE_MOUNTAIN_SMOOTH_MORPH,
+    'roots-page': {
+      blueMountain: { extendEndBaseTo: ROOTS_BLUE_MOUNTAIN_BASE_DEPTH },
     },
   },
 }
